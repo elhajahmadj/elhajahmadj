@@ -75,7 +75,7 @@ function terminal(theme) {
   const cmd = "npx playwright test profile.spec.ts --reporter=list";
   const typeStart = 0.6, typeEnd = 2.6;
 
-  const STEP = 0.5; // seconds between each test result line
+  const STEP = 0.85; // seconds between each test result line
   const tests = [
     ["identity", "name is 'Ahmad Elhaj'", 118],
     ["identity", "role is 'SDET'", 41],
