@@ -5,7 +5,7 @@
 </a>
 
 <a href="https://ahmadelhaj.dev">
-  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=20&duration=2600&pause=900&color=2D8CEE&center=true&vCenter=true&width=720&lines=await+expect(ahmad).toBeHired()%3B;Playwright+%2B+C%23+%2B+.NET+test+architectures;Coding+agents+for+test+design+%26+self-healing;CI%2FCD+quality+gates+that+stakeholders+trust;Building+in+public+%E2%86%92+ahmadelhaj.dev" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=20&duration=2600&pause=900&color=2D8CEE&center=true&vCenter=true&width=720&height=45&lines=await+expect(ahmad).toBeHired()%3B;Playwright+%2B+C%23+%2B+.NET+test+architectures;Coding+agents+for+test+design+%26+self-healing;CI%2FCD+quality+gates+that+stakeholders+trust;Building+in+public+%E2%86%92+ahmadelhaj.dev" alt="typing" />
 </a>
 
 <br/><br/>
