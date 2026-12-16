@@ -228,7 +228,7 @@ public async Task Checkout_Shows_Confirmation()
 <summary><b>📊 More stats</b></summary>
 <div align="center">
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=elhajahmadj&bg_color=0d1117&color=6eb4ff&line=2D8CEE&point=f2f6fa&area=true&area_color=2D8CEE&hide_border=true" />
+<img width="100%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=elhajahmadj&theme=github_dark" />
 
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=elhajahmadj&theme=github_dark" />
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=elhajahmadj&theme=github_dark" />
