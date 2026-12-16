@@ -64,7 +64,7 @@ function header() {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. Animated Playwright test run (looping), dark + light             */
+/* 2. Animated Playwright test run (plays once), dark + light          */
 /* ------------------------------------------------------------------ */
 function terminal(theme) {
   const t = theme === "dark"
@@ -72,10 +72,10 @@ function terminal(theme) {
     : { bg: "#ffffff", bar: "#f3f5f8", line: "#d0d7de", fg: "#1f2328", dim: "#656d76", blue: "#0969da", green: "#1a7f37", yellow: "#9a6700", str: "#0a3069" };
 
   const W = 900, CW = 9, FS = 15, LH = 25, X = 28, Y0 = 78;
-  const T = 16; // loop length in seconds
   const cmd = "npx playwright test profile.spec.ts --reporter=list";
   const typeStart = 0.6, typeEnd = 2.6;
 
+  const STEP = 0.5; // seconds between each test result line
   const tests = [
     ["identity", "name is 'Ahmad Elhaj'", 118],
     ["identity", "role is 'SDET'", 41],
@@ -83,7 +83,7 @@ function terminal(theme) {
     ["focus", "focus is 'AI-first automation'", 63],
     ["location", "is based in 'Corona, California'", 29],
     ["website", "ahmadelhaj.dev responds 200 OK", 312],
-    ["oss", "offline-emergency-library has 190+ ⭐", 154],
+    ["oss", "offline-emergency-library has 200+ ⭐", 154],
   ];
 
   // [content(svg tspans), appearAt]
@@ -92,17 +92,18 @@ function terminal(theme) {
   tests.forEach(([suite, name, ms], i) => {
     lines.push([
       `<tspan fill="${t.green}">  ✓ </tspan><tspan fill="${t.dim}">${i + 1} [chromium] › profile.spec.ts › ${suite} › </tspan><tspan fill="${t.fg}">${esc(name).replace(/'([^']*)'/g, `<tspan fill="${t.str}">'$1'</tspan>`)}</tspan><tspan fill="${t.dim}"> (${ms}ms)</tspan>`,
-      3.7 + i * 0.45,
+      3.7 + i * STEP,
     ]);
   });
-  const after = 3.7 + tests.length * 0.45 + 0.4;
+  const after = 3.7 + tests.length * STEP + 0.1;
   lines.push([``, after]);
   lines.push([`<tspan fill="${t.green}" font-weight="700">  ${tests.length} passed</tspan><tspan fill="${t.dim}"> (1.4s)</tspan>`, after + 0.1]);
   lines.push([`<tspan fill="${t.dim}">  To open the live report: </tspan><tspan fill="${t.blue}" text-decoration="underline">https://ahmadelhaj.dev</tspan>`, after + 0.6]);
 
-  const kt = (s) => (s / T).toFixed(4);
-  const show = (at) =>
-    `<animate attributeName="opacity" dur="${T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;${kt(at)};${kt(T - 0.6)}" values="0;1;0"/>`;
+  // run once: each line switches on at its time and stays visible (no loop)
+  const show = (at) => `<set attributeName="opacity" to="1" begin="${at.toFixed(2)}s" fill="freeze"/>`;
+  const typeDur = typeEnd - typeStart;
+  const kt = (s) => ((s - typeStart) / typeDur).toFixed(4);
 
   const body = lines
     .map(([c, at], i) => `<text x="${X}" y="${Y0 + LH * (i + 1)}" opacity="0">${c}${show(at)}</text>`)
@@ -113,9 +114,11 @@ function terminal(theme) {
   const n = cmd.length;
   const wKeys = [0], wVals = [0];
   for (let i = 1; i <= n; i++) { wKeys.push(typeStart + ((typeEnd - typeStart) * i) / n); wVals.push(i * CW); }
-  const typeKT = ["0", ...wKeys.slice(1).map(kt), kt(T - 0.6)].join(";");
-  const typeV = [...wVals, 0].join(";");
-  const caretX = [X + promptW, ...wVals.slice(1).map((v) => X + promptW + v), X + promptW].join(";");
+  const typeKT = ["0", ...wKeys.slice(1).map(kt)].join(";");
+  const typeV = wVals.join(";");
+  const caretX = [X + promptW, ...wVals.slice(1).map((v) => X + promptW + v)].join(";");
+  const typeAnim = (attr, values) =>
+    `<animate attributeName="${attr}" begin="${typeStart}s" dur="${typeDur}s" fill="freeze" calcMode="discrete" keyTimes="${typeKT}" values="${values}"/>`;
 
   const finalY = Y0 + LH * (lines.length + 1);
   const H = finalY + 40;
@@ -124,7 +127,7 @@ function terminal(theme) {
   <title>npx playwright test profile.spec.ts — ${tests.length} passed</title>
   <defs>
     <clipPath id="type"><rect x="${X + promptW}" y="${Y0 - 20}" height="30" width="0">
-      <animate attributeName="width" dur="${T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${typeKT}" values="${typeV}"/>
+      ${typeAnim("width", typeV)}
     </rect></clipPath>
     <style>.c{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>
   </defs>
@@ -137,11 +140,11 @@ function terminal(theme) {
     <text x="${X}" y="${Y0}"><tspan fill="${t.blue}" font-weight="700">ahmad@corona</tspan><tspan fill="${t.dim}">:</tspan><tspan fill="${t.green}">~</tspan><tspan fill="${t.dim}">$ </tspan></text>
     <text x="${X + promptW}" y="${Y0}" fill="${t.fg}" clip-path="url(#type)" textLength="${n * CW}" lengthAdjust="spacingAndGlyphs">${esc(cmd)}</text>
     <rect y="${Y0 - 14}" width="9" height="18" fill="${t.blue}" opacity=".85">
-      <animate attributeName="x" dur="${T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="${typeKT}" values="${caretX}"/>
-      <animate attributeName="opacity" dur="${T}s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;${kt(3.0)};${kt(T - 0.6)}" values=".85;0;.85"/>
+      ${typeAnim("x", caretX)}
+      <set attributeName="opacity" to="0" begin="3s" fill="freeze"/>
     </rect>
     ${body}
-    <text x="${X}" y="${finalY}" opacity="0"><tspan fill="${t.blue}" font-weight="700">ahmad@corona</tspan><tspan fill="${t.dim}">:</tspan><tspan fill="${t.green}">~</tspan><tspan fill="${t.dim}">$ </tspan><tspan class="c" fill="${t.blue}">▋</tspan>${show(after + 1.1)}</text>
+    <text x="${X}" y="${finalY}" opacity="0"><tspan fill="${t.blue}" font-weight="700">ahmad@corona</tspan><tspan fill="${t.dim}">:</tspan><tspan fill="${t.green}">~</tspan><tspan fill="${t.dim}">$ </tspan><tspan class="c" fill="${t.blue}">▋</tspan>${show(after + 1.0)}</text>
   </g>
 </svg>`;
 }
