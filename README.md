@@ -5,15 +5,13 @@
 </a>
 
 <a href="https://ahmadelhaj.dev">
-  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=20&duration=2600&pause=900&color=2D8CEE&center=true&vCenter=true&width=720&height=45&lines=await+expect(ahmad).toBeHired()%3B;Playwright+%2B+C%23+%2B+.NET+test+architectures;Coding+agents+for+test+design+%26+self-healing;CI%2FCD+quality+gates+that+stakeholders+trust;Building+in+public+%E2%86%92+ahmadelhaj.dev" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=20&duration=2600&pause=900&color=2D8CEE&center=true&vCenter=true&width=720&height=45&lines=Playwright+%2B+C%23+%2B+.NET+test+architectures;Coding+agents+for+test+design+%26+self-healing;CI%2FCD+quality+gates+that+stakeholders+trust;Building+in+public+%E2%86%92+ahmadelhaj.dev" alt="typing" />
 </a>
 
 <br/><br/>
 
 <a href="https://ahmadelhaj.dev"><img src="https://img.shields.io/badge/ahmadelhaj.dev-Visit_my_site-2D8CEE?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0b0f14" alt="Website" /></a>
 <a href="mailto:ElhajAhmadJ@gmail.com"><img src="https://img.shields.io/badge/Email-ElhajAhmadJ@gmail.com-2D8CEE?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0b0f14" alt="Email" /></a>
-<a href="https://github.com/elhajahmadj?tab=followers"><img src="https://img.shields.io/github/followers/elhajahmadj?label=Followers&style=for-the-badge&logo=github&logoColor=white&labelColor=0b0f14&color=2D8CEE" alt="Followers" /></a>
-<img src="https://komarev.com/ghpvc/?username=elhajahmadj&label=Profile%20views&style=for-the-badge&color=2D8CEE&labelColor=0b0f14" alt="Profile views" />
 
 </div>
 
