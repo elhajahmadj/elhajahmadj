@@ -217,7 +217,7 @@ public async Task Checkout_Shows_Confirmation()
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=elhajahmadj&theme=tokyonight&hide_border=true&background=0D1117&stroke=2D8CEE&ring=2D8CEE&fire=6eb4ff&currStreakLabel=2D8CEE&sideLabels=c9d1d9&dates=7d8b99" />
+<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=elhajahmadj&theme=tokyonight&hide_border=true&background=1A1B27&stroke=2D8CEE&ring=2D8CEE&fire=6eb4ff&currStreakLabel=2D8CEE&sideLabels=c9d1d9&dates=7d8b99&card_width=425&card_height=250" />
 <img width="49%" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=elhajahmadj&theme=tokyonight" />
 
 </div>
