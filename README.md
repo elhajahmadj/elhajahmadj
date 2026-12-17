@@ -237,7 +237,7 @@ public async Task Checkout_Shows_Confirmation()
 
 <div align="center">
 
-### 🐍 Regression snake — eats everything but the AE
+### 🐍 Regression snake
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elhajahmadj/elhajahmadj/output/snake-dark.svg" />
