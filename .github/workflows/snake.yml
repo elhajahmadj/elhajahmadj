@@ -1,4 +1,8 @@
-name: Generate contribution snake
+name: Generate contribution snake (AE)
+
+# Custom snake: eats the contribution graph but leaves "AE" spelled out.
+# To go back to the original Platane/snk snake, delete this file and rename
+# snake-snk.yml.disabled -> snake.yml.
 
 on:
   schedule:
@@ -15,12 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: Platane/snk@v3
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#2D8CEE&color_dots=#ebedf0,#b6d4f5,#7fb5ee,#4a96e6,#1b5ea8
-            dist/snake-dark.svg?palette=github-dark&color_snake=#6eb4ff&color_dots=#161b22,#0f2a4a,#1b5ea8,#2D8CEE,#6eb4ff
+          node-version: 20
+
+      - name: Build AE snake
+        run: node scripts/snake-ae.mjs ${{ github.repository_owner }} dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: crazy-max/ghaction-github-pages@v4
         with:
