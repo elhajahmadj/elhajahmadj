@@ -44,7 +44,7 @@ for (const l of word) {
 for (const k of letter) { const [x, y] = k.split(",").map(Number); if (grid[x][y] === null) grid[x][y] = 0; }
 
 /* ---------------- snake path (column serpentine) ---------------- */
-const STEP = 0.045;            // seconds per cell
+const STEP = 0.07;             // seconds per cell
 const SNAKE = 7;               // body segments
 const path = [];
 for (let x = 0; x < COLS; x++) for (let i = 0; i < 7; i++) path.push([x, x % 2 ? 6 - i : i]);
