@@ -4,12 +4,6 @@
   <img src="./assets/header.svg" width="100%" alt="Ahmad Elhaj — Software Development Engineer in Test" />
 </a>
 
-<a href="https://ahmadelhaj.dev">
-  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=500&size=20&duration=2600&pause=900&color=2D8CEE&center=true&vCenter=true&width=720&height=45&lines=Playwright+%2B+C%23+%2B+.NET+test+architectures;Coding+agents+for+test+design+%26+self-healing;CI%2FCD+quality+gates+that+stakeholders+trust;Building+in+public+%E2%86%92+ahmadelhaj.dev" alt="typing" />
-</a>
-
-<br/><br/>
-
 <a href="https://ahmadelhaj.dev"><img src="https://img.shields.io/badge/ahmadelhaj.dev-Visit_my_site-2D8CEE?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0b0f14" alt="Website" /></a>
 <a href="mailto:ElhajAhmadJ@gmail.com"><img src="https://img.shields.io/badge/Email-ElhajAhmadJ@gmail.com-2D8CEE?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0b0f14" alt="Email" /></a>
 
